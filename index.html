@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e4d8"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<title>MYFIT</title>
+<style>
+:root{--bg:#f6f3ed;--paper:#fffdf9;--sage:#879783;--sage2:#e5ebe2;--rose:#c58f91;--ink:#383b35;--muted:#85877f;--line:#e9e4db}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 20px 14px;background:var(--bg);position:sticky;top:0;z-index:2}h1{font:500 29px Georgia,serif;letter-spacing:2px;margin:0}header p{margin:4px 0;color:var(--muted);font-size:12px;letter-spacing:1px}
+main{max-width:720px;margin:auto;padding:4px 15px 100px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fffdf9ed;backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:3}
+.tabs button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 8px}.tabs button.active{color:#60745e;font-weight:700}.tabs span{display:block;font-size:19px;margin-bottom:3px}
+section{display:none}section.active{display:block}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 3px 14px #51442a08}
+h2{font:500 22px Georgia,serif;margin:4px 0 12px}h3{font-size:14px;margin:0 0 10px;color:#596452}
+.row{display:flex;gap:10px;flex-wrap:wrap}.metric{flex:1;min-width:100px;background:var(--sage2);border-radius:13px;padding:12px}.metric b{display:block;font:24px Georgia,serif}.muted{color:var(--muted);font-size:12px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fffefa;color:var(--ink);font:inherit}textarea{min-height:75px}
+button.primary{background:var(--sage);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:600;margin-top:12px}button.secondary{background:var(--sage2);color:#4e614d;border:0;border-radius:10px;padding:9px 12px;margin:5px 5px 0 0}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.pill{display:inline-block;background:#f2e7e4;color:#946d70;padding:4px 8px;border-radius:20px;font-size:11px}
+.exercise{display:grid;grid-template-columns:1fr 70px 70px;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.small{font-size:12px}.right{float:right}.hide{display:none!important}
+</style></head>
+<body>
+<header><h1>MYFIT</h1><p>MON SUIVI · MON ÉQUILIBRE</p></header>
+<main>
+<section id="home" class="active">
+ <div class="card"><h2>Bonjour 🌿</h2><div class="muted" id="today"></div><p class="small">Un pas après l’autre. L’objectif est la régularité, pas la perfection.</p>
+ <div class="row"><div class="metric"><span class="muted">Poids récent</span><b id="homeWeight">—</b><span class="muted">kg</span></div><div class="metric"><span class="muted">Pas du jour</span><b id="homeSteps">—</b><span class="muted">pas</span></div><div class="metric"><span class="muted">Eau</span><b id="homeWater">—</b><span class="muted">ml</span></div></div></div>
+ <div class="card"><h3>Mon check-in du jour</h3><div class="row"><div style="flex:1"><label>Sommeil (heures)</label><input id="sleep" type="number" step=".5" min="0" max="24"></div><div style="flex:1"><label>Pas</label><input id="steps" type="number" min="0"></div></div>
+ <div class="row"><div style="flex:1"><label>Énergie / 10</label><input id="energy" type="number" min="1" max="10"></div><div style="flex:1"><label>Fatigue / 10</label><input id="fatigue" type="number" min="1" max="10"></div></div>
+ <div class="row"><div style="flex:1"><label>Stress / 10</label><input id="stress" type="number" min="1" max="10"></div><div style="flex:1"><label>Douleur genou / 10</label><input id="knee" type="number" min="0" max="10"></div></div>
+ <label>Digestion, faim, humeur, notes</label><textarea id="dailyNotes" placeholder="Comment je me sens aujourd’hui…"></textarea><button class="primary" onclick="saveDaily()">Enregistrer mon check-in</button></div>
+</section>
+<section id="food">
+ <div class="card"><h2>Nutrition</h2><p class="muted">Saisie manuelle des repas et des totaux. Tes objectifs restent modifiables.</p>
+ <div class="row"><div style="flex:1"><label>Calories cible</label><input id="goalKcal" type="number" value="1700"></div><div style="flex:1"><label>Protéines (g)</label><input id="goalP" type="number" value="144"></div></div>
+ <div class="row"><div style="flex:1"><label>Glucides (g)</label><input id="goalC" type="number" value="174"></div><div style="flex:1"><label>Lipides (g)</label><input id="goalF" type="number" value="53"></div></div>
+ <label>Repas / aliment</label><input id="mealName" placeholder="Ex. déjeuner – poulet, riz…">
+ <div class="row"><div style="flex:1"><label>Calories</label><input id="mealK" type="number"></div><div style="flex:1"><label>Protéines (g)</label><input id="mealP" type="number"></div><div style="flex:1"><label>Glucides (g)</label><input id="mealC" type="number"></div><div style="flex:1"><label>Lipides (g)</label><input id="mealF" type="number"></div></div><button class="primary" onclick="addMeal()">Ajouter le repas</button></div>
+ <div class="card"><h3>Totaux du jour</h3><div class="row" id="foodTotals"></div><div id="mealList"></div></div>
+</section>
+<section id="sport">
+ <div class="card"><h2>Entraînement</h2><label>Programme</label><select id="program" onchange="renderWorkout()"><option value="3">3 séances / semaine</option><option value="2">2 séances / semaine</option></select><label>Séance</label><select id="session" onchange="renderWorkout()"></select><p class="muted">Note les répétitions et la charge pour chaque série. Ajuste selon ton programme validé.</p><div id="workoutList"></div><button class="primary" onclick="saveWorkout()">Enregistrer la séance</button></div>
+ <div class="card"><h3>Historique des séances</h3><div id="workoutHistory"></div></div>
+</section>
+<section id="body">
+ <div class="card"><h2>Suivi du corps</h2><label>Poids (kg)</label><input id="weight" type="number" step=".1" placeholder="—">
+ <div class="row"><div style="flex:1"><label>Tour de taille (cm)</label><input id="waist" type="number" step=".1"></div><div style="flex:1"><label>Hanches (cm)</label><input id="hips" type="number" step=".1"></div></div>
+ <div class="row"><div style="flex:1"><label>Poitrine (cm)</label><input id="chest" type="number" step=".1"></div><div style="flex:1"><label>Épaules (cm)</label><input id="shoulders" type="number" step=".1"></div></div>
+ <div class="row"><div style="flex:1"><label>Bras gauche (cm)</label><input id="armL" type="number" step=".1"></div><div style="flex:1"><label>Bras droit (cm)</label><input id="armR" type="number" step=".1"></div></div>
+ <div class="row"><div style="flex:1"><label>Cuisse gauche (cm)</label><input id="thighL" type="number" step=".1"></div><div style="flex:1"><label>Cuisse droite (cm)</label><input id="thighR" type="number" step=".1"></div></div>
+ <div class="row"><div style="flex:1"><label>Mollet gauche (cm)</label><input id="calfL" type="number" step=".1"></div><div style="flex:1"><label>Mollet droit (cm)</label><input id="calfR" type="number" step=".1"></div></div>
+ <label>Fessiers (cm)</label><input id="glutes" type="number" step=".1"><button class="primary" onclick="saveBody()">Enregistrer les mesures</button></div>
+ <div class="card"><h3>Historique</h3><div id="bodyHistory"></div></div>
+</section>
+<section id="more">
+ <div class="card"><h2>Sauvegarde & réglages</h2><p class="muted">Tes données restent dans le stockage local de ce navigateur. Elles ne sont pas envoyées sur un serveur.</p><button class="primary" onclick="exportData()">Exporter ma sauvegarde (.json)</button><label>Restaurer une sauvegarde</label><input type="file" id="restoreFile" accept=".json,application/json" onchange="importData(event)"><p class="muted">Important : ne supprime pas les données du site dans Safari sans avoir exporté une sauvegarde. Une sauvegarde régulière est recommandée.</p></div>
+ <div class="card"><h3>À propos</h3><p class="small">MYFIT est un outil personnel de suivi, pas un dispositif médical ni un avis nutritionnel. Les valeurs d’objectifs sont modifiables et doivent être adaptées avec un professionnel si nécessaire.</p><button class="secondary" onclick="if(confirm('Effacer toutes les données de MYFIT sur cet appareil ?')){localStorage.removeItem('myfit');location.reload()}">Effacer toutes mes données</button></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="active" data-tab="home"><span>⌂</span>Accueil</button><button data-tab="food"><span>♡</span>Nutrition</button><button data-tab="sport"><span>✳</span>Sport</button><button data-tab="body"><span>◌</span>Corps</button><button data-tab="more"><span>☰</span>Plus</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+let db=JSON.parse(localStorage.getItem('myfit')||'{"daily":{},"meals":{},"body":[],"workouts":[]}');
+function persist(){localStorage.setItem('myfit',JSON.stringify(db));refresh()}
+function val(id){return $(id).value}
+function set(id,v){$(id).value=v??''}
+$('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));refresh()});
+function saveDaily(){db.daily[today()]={sleep:val('sleep'),steps:val('steps'),energy:val('energy'),fatigue:val('fatigue'),stress:val('stress'),knee:val('knee'),notes:val('dailyNotes'),water:db.daily[today()]?.water||0};persist();alert('Check-in enregistré 🌿')}
+function addMeal(){let name=val('mealName').trim();if(!name)return alert('Ajoute un nom de repas.');(db.meals[today()]??=[]).push({name,k:+val('mealK')||0,p:+val('mealP')||0,c:+val('mealC')||0,f:+val('mealF')||0});['mealName','mealK','mealP','mealC','mealF'].forEach(x=>set(x,''));persist()}
+function saveBody(){let o={date:today()};['weight','waist','hips','chest','shoulders','armL','armR','thighL','thighR','calfL','calfR','glutes'].forEach(k=>{if(val(k)!=='')o[k]=+val(k)});if(Object.keys(o).length===1)return alert('Renseigne au moins une mesure.');db.body.push(o);persist();alert('Mesures enregistrées')}
+const plans={'3':{'Haut du corps':['Tirage vertical','Rowing horizontal','Développé poitrine','Élévations latérales','Curl biceps','Extension triceps'],'Bas du corps':['Presse à cuisses','Hip thrust','Leg curl','Leg extension','Abducteurs'],'Full body':['Squat ou presse','Tirage vertical','Développé poitrine','Soulevé de terre roumain','Gainage']},'2':{'Full body A':['Presse à cuisses','Hip thrust','Tirage vertical','Développé poitrine','Leg curl','Gainage'],'Full body B':['Squat guidé','Rowing horizontal','Développé épaules','Fentes ou split squat','Leg extension','Gainage']}}
+function renderWorkout(){let p=val('program'),sel=$('session'),names=Object.keys(plans[p]);let old=sel.value;sel.innerHTML=names.map(n=>`<option>${n}</option>`).join('');if(names.includes(old))sel.value=old;let list=plans[p][sel.value]||[];$('workoutList').innerHTML=list.map((n,i)=>`<div class="item"><b>${n}</b>${(n==='Leg curl'||n==='Leg extension'?3:3)} séries<div class="exercise"><span>Série</span><span>Reps</span><span>Charge kg</span>${[1,2,3].map(s=>`<span>${s}</span><input type="number" min="0" id="r${i}_${s}" placeholder="—"><input type="number" min="0" step=".5" id="w${i}_${s}" placeholder="—">`).join('')}</div></div>`).join('')}
+function saveWorkout(){let session=val('session'),entries=[];plans[val('program')][session].forEach((n,i)=>[1,2,3].forEach(s=>{let r=val(`r${i}_${s}`),w=val(`w${i}_${s}`);if(r||w)entries.push({exercise:n,set:s,reps:r,kg:w})}));db.workouts.push({date:today(),session,entries});persist();alert('Séance enregistrée 💪')}
+function refresh(){let d=db.daily[today()]||{};['sleep','steps','energy','fatigue','stress','knee','dailyNotes'].forEach(k=>{if(document.activeElement.id!==k)set(k,d[k])});$('homeSteps').textContent=d.steps||'—';$('homeWater').textContent=d.water||0;let last=[...db.body].reverse().find(x=>x.weight);$('homeWeight').textContent=last?.weight??'—';
+let meals=db.meals[today()]||[],t=meals.reduce((a,m)=>({k:a.k+m.k,p:a.p+m.p,c:a.c+m.c,f:a.f+m.f}),{k:0,p:0,c:0,f:0});$('foodTotals').innerHTML=[['k','kcal'],['p','protéines g'],['c','glucides g'],['f','lipides g']].map(([k,l])=>`<div class="metric"><b>${t[k]}</b><span class="muted">${l}</span></div>`).join('');$('mealList').innerHTML=meals.map(m=>`<div class="item">${m.name}<span class="right muted">${m.k} kcal</span><div class="muted">P ${m.p} g · G ${m.c} g · L ${m.f} g</div></div>`).join('')||'<p class="muted">Aucun repas enregistré aujourd’hui.</p>';
+$('bodyHistory').innerHTML=[...db.body].reverse().slice(0,12).map(x=>`<div class="item"><b>${x.date}</b><div class="muted">${Object.entries(x).filter(([k])=>k!=='date').map(([k,v])=>`${k}: ${v}`).join(' · ')}</div></div>`).join('')||'<p class="muted">Aucune mesure pour le moment.</p>';
+$('workoutHistory').innerHTML=[...db.workouts].reverse().slice(0,10).map(x=>`<div class="item"><b>${x.date} · ${x.session}</b><div class="muted">${x.entries.length} séries renseignées</div></div>`).join('')||'<p class="muted">Aucune séance enregistrée.</p>'}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MYFIT-sauvegarde-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.daily||!x.body)throw 0;db=x;persist();alert('Sauvegarde restaurée.')}catch{alert('Fichier de sauvegarde invalide.')}};r.readAsText(f)}
+renderWorkout();refresh();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

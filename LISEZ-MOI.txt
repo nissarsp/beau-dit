@@ -1,0 +1,17 @@
+MYFIT — version gratuite
+
+CONTENU
+- Application web progressive (PWA) en français
+- Suivi quotidien, nutrition manuelle, séances et séries, mensurations et poids
+- Export et restauration d'une sauvegarde JSON
+- Stockage local sur l'appareil, sans compte ni serveur
+
+INSTALLATION IPHONE
+1. Héberger ces fichiers sur une adresse HTTPS (par exemple GitHub Pages, gratuit).
+2. Ouvrir l'adresse dans Safari sur l'iPhone.
+3. Toucher Partager > Sur l'écran d'accueil > Ajouter.
+
+IMPORTANT
+Le ZIP n'est pas encore une application publiée et ne fournit pas d'adresse web. L'hébergement HTTPS est nécessaire pour l'installation PWA. Les données restent dans le navigateur de cet appareil. Exporter régulièrement une sauvegarde depuis l'onglet Plus. Ne pas effacer les données du site sans sauvegarde.
+
+Les objectifs nutritionnels et exercices préremplis sont des champs de départ modifiables, à vérifier avec ton programme réel. Aucun service payant ou carte bancaire n'est requis pour le fonctionnement local.
